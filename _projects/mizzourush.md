@@ -1,24 +1,39 @@
 ---
 title: "Mizzou Rush"
-excerpt: "A endless runner made in Unity."
+excerpt: "Unity 3D endless runner built at Adroit Studios Gaming Lab."
+classes: wide
 header:
-  image: /assets/images/mizzourush1.png
-  teaser: assets/images/mizzourushteaser.png
+  teaser: /assets/images/mizzourushteaser.png
 gallery:
   - url: /assets/images/mizzourush5.png
-    image_path: assets/images/mizzourush5.png
+    image_path: /assets/images/mizzourush5.png
   - url: /assets/images/mizzourush2.png
-    image_path: assets/images/mizzourush2.png
+    image_path: /assets/images/mizzourush2.png
   - url: /assets/images/mizzourush4.png
-    image_path: assets/images/mizzourush4.png
+    image_path: /assets/images/mizzourush4.png
   - url: /assets/images/mizzourush3.png
-    image_path: assets/images/mizzourush3.png
+    image_path: /assets/images/mizzourush3.png
 ---
 
-A project I work on at Adroit Studios, Mizzou Rush is a endless runner with randomly generated levels.
+**Tags:** `C#` · `Unity` · `ScriptableObjects` · `Google Apps Script`
 
-{% include gallery caption="Gameplay of the various areas!" %}
+<div class="pf-media">
+  <!-- PLACEHOLDER: swap with <video autoplay loop muted playsinline><source src="/assets/media/mizzou-rush.mp4"></video> or <img> -->
+  <div class="pf-placeholder">[PLACEHOLDER: 5-10s looping GIF/MP4 — assets/media/mizzou-rush.mp4]</div>
+</div>
 
-For this game, I programmed the entirety of the game in Unity & also designed the interface. For the other visuals, I worked with a artist using Blender to implement a consistent art style.
+### Highlights
+- Unity 3D endless runner built at Adroit Studios Gaming Lab.
+- Architected modular ScriptableObjects for tilesets and region features with custom Unity Inspector tooling so non-programmers can configure procedural generation per area.
+- Built a JSON-backed scoreboard and settings pipeline connected to a Google Apps Script API for State Fair demos.
 
-[Try it here!](https://adroitmu.itch.io/college-runner){: .btn .btn--primary}
+### Screenshots
+{% include gallery caption="[PLACEHOLDER: gallery caption]" %}
+
+### Details
+[PLACEHOLDER: deeper notes on ScriptableObject architecture, custom Inspector tools, or State Fair leaderboard pipeline]
+
+### Links
+- [Play on Itch.io](https://adroitmu.itch.io/college-runner)
+- [PLACEHOLDER: GitHub / extra link](#)
+- [← Back to Portfolio](/)

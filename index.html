@@ -1,5 +1,5 @@
 ---
-title: "isaac eckardt"
+title: "Isaac Eckardt"
 layout: splash
 permalink: /
 classes: wide
@@ -11,183 +11,142 @@ classes: wide
 
   <!-- 1. Hero -->
   <section class="pf-hero" id="top">
-    <div class="pf-blobs" aria-hidden="true">
-      <span class="pf-blob pf-blob--1"></span>
-      <span class="pf-blob pf-blob--2"></span>
-      <span class="pf-blob pf-blob--3"></span>
+    {% if pf.hero.eyebrow != "" %}
+      <p class="pf-muted">{{ pf.hero.eyebrow }}</p>
+    {% endif %}
+    <h1 class="pf-name">{{ pf.hero.name }}</h1>
+    <p class="pf-tagline">{{ pf.hero.tagline }}</p>
+
+    <div class="pf-row-wrap">
+      {% for r in pf.hero.resumes %}
+        <a class="pf-btn" href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.label }}</a>
+      {% endfor %}
     </div>
 
-    <div class="pf-hero__inner">
-      <p class="pf-eyebrow"><span class="pf-dot" aria-hidden="true"></span> {{ pf.hero.status }}</p>
-      <h1 class="pf-name">{{ pf.hero.name }}</h1>
-      <p class="pf-tagline">{{ pf.hero.tagline }}</p>
-
-      <div class="pf-actions">
-        {% for r in pf.hero.resumes %}
-          <a class="pf-btn {% if r.primary %}pf-btn--primary{% else %}pf-btn--secondary{% endif %}"
-             href="{{ r.url | relative_url }}" target="_blank" rel="noopener">
-            <i class="{{ r.icon }}" aria-hidden="true"></i> {{ r.label }}
-          </a>
-        {% endfor %}
-      </div>
-
-      <div class="pf-links">
-        {% for link in pf.hero.links %}
-          <a class="pf-text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>
-            <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
-          </a>
-        {% endfor %}
-      </div>
+    <div class="pf-row-wrap pf-links">
+      {% for link in pf.hero.links %}
+        <a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>
+      {% endfor %}
     </div>
-
-    <!-- Goopy drip edge melting into the page background -->
-    <svg class="pf-drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,12 C90,12 115,44 165,44 C215,44 225,14 295,14 C350,14 365,64 405,64 C445,64 452,16 520,16 C590,16 615,38 665,38 C715,38 730,14 805,14 C860,14 872,56 912,56 C952,56 960,16 1035,16 C1100,16 1135,34 1200,20 L1200,72 L0,72 Z"/>
-      <path class="pf-drip__edge" d="M0,12 C90,12 115,44 165,44 C215,44 225,14 295,14 C350,14 365,64 405,64 C445,64 452,16 520,16 C590,16 615,38 665,38 C715,38 730,14 805,14 C860,14 872,56 912,56 C952,56 960,16 1035,16 C1100,16 1135,34 1200,20"/>
-    </svg>
   </section>
 
-  <!-- 2. Featured Projects -->
+  <!-- 2. Featured Projects (Big auto-cycling showcase) -->
   <section class="pf-section" id="featured">
-    <header class="pf-section-head">
-      <h2>featured projects</h2>
-      <p>unity gameplay, shaders, tooling &amp; general interactive goo.</p>
-    </header>
+    <h2>{{ pf.sections.featured_title }}</h2>
+    {% if pf.sections.featured_subtitle != "" %}
+      <p class="pf-muted">{{ pf.sections.featured_subtitle }}</p>
+    {% endif %}
 
-    <div class="pf-grid">
+    <div class="pf-showcase" data-showcase>
       {% for project in pf.featured_projects %}
-        <article class="pf-card">
+        <a class="pf-slide{% if forloop.first %} is-active{% endif %}"
+           href="{{ project.page_url | relative_url }}"
+           data-slide="{{ forloop.index0 }}">
           <div class="pf-media">
             {% assign src = project.media.src | strip %}
             {% if src != "" %}
               {% if src contains ".mp4" or src contains ".webm" %}
-                <video autoplay loop muted playsinline preload="metadata"
-                       {% if project.media.poster != "" %}poster="{{ project.media.poster | relative_url }}"{% endif %}
-                       aria-label="{{ project.media.alt }}">
+                <video autoplay loop muted playsinline preload="metadata" aria-label="{{ project.media.alt }}">
                   <source src="{{ src | relative_url }}">
                 </video>
               {% else %}
                 <img src="{{ src | relative_url }}" alt="{{ project.media.alt }}" loading="lazy">
               {% endif %}
             {% else %}
-              <div class="pf-placeholder">
-                <span class="pf-glorp-icon" aria-hidden="true"></span>
-                <span class="pf-placeholder__badge">16:9 loop · mp4 / gif</span>
-                <span class="pf-placeholder__title">{{ project.media.placeholder_label }}</span>
-                <code class="pf-placeholder__path">{{ project.media.placeholder_file }}</code>
-              </div>
+              <div class="pf-placeholder">{{ project.media.placeholder_text }}</div>
             {% endif %}
           </div>
 
-          <div class="pf-card__body">
+          <div class="pf-slide__caption">
             <div class="pf-card__head">
               <h3>{{ project.title }}</h3>
-              {% if project.badge %}
-                <span class="pf-badge">{{ project.badge }}</span>
-              {% endif %}
+              <span class="pf-muted">View details &rarr;</span>
             </div>
-
-            <ul class="pf-tags" aria-label="technologies">
+            <p class="pf-slide__desc">{{ project.short_desc }}</p>
+            <ul class="pf-tags">
               {% for tag in project.tags %}
                 <li>{{ tag }}</li>
               {% endfor %}
             </ul>
-
-            <ul class="pf-bullets">
-              {% for bullet in project.bullets %}
-                <li>{{ bullet }}</li>
-              {% endfor %}
-            </ul>
-
-            {% if project.links %}
-              <div class="pf-card__links">
-                {% for link in project.links %}
-                  {% if link.url != "" and link.placeholder != true %}
-                    {% if link.external %}
-                      <a class="pf-link-pill" href="{{ link.url }}" target="_blank" rel="noopener">
-                        <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
-                      </a>
-                    {% else %}
-                      <a class="pf-link-pill" href="{{ link.url | relative_url }}">
-                        <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
-                      </a>
-                    {% endif %}
-                  {% else %}
-                    <span class="pf-link-pill pf-link-pill--tbd" title="add url in _data/portfolio.yml">
-                      <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }} (link tbd)
-                    </span>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            {% endif %}
           </div>
-        </article>
+        </a>
       {% endfor %}
+
+      <div class="pf-controls">
+        <button type="button" class="pf-btn pf-btn--sm" data-prev aria-label="Previous project">&larr; Prev</button>
+
+        <div class="pf-dots" role="tablist" aria-label="Featured projects">
+          {% for project in pf.featured_projects %}
+            <button type="button"
+                    class="pf-dot-btn{% if forloop.first %} is-active{% endif %}"
+                    data-goto="{{ forloop.index0 }}"
+                    aria-label="Show {{ project.title }}">
+              {{ project.title }}
+            </button>
+          {% endfor %}
+        </div>
+
+        <button type="button" class="pf-btn pf-btn--sm" data-next aria-label="Next project">Next &rarr;</button>
+      </div>
     </div>
   </section>
 
   <!-- 3. Other Engineering Projects -->
   <section class="pf-section" id="engineering">
-    <header class="pf-section-head">
-      <h2>other engineering projects</h2>
-      <p>backend, databases, and non-game software engineering.</p>
-    </header>
+    <h2>{{ pf.sections.engineering_title }}</h2>
+    {% if pf.sections.engineering_subtitle != "" %}
+      <p class="pf-muted">{{ pf.sections.engineering_subtitle }}</p>
+    {% endif %}
 
-    <div class="pf-list">
+    <div class="pf-stack">
       {% for item in pf.engineering_projects %}
-        <article class="pf-row">
-          <div class="pf-row__main">
-            <div class="pf-row__top">
+        <article class="pf-item">
+          <div>
+            <div class="pf-row-wrap">
               <h3>{{ item.title }}</h3>
-              <ul class="pf-tags" aria-label="technologies">
+              <ul class="pf-tags">
                 {% for tag in item.tags %}
                   <li>{{ tag }}</li>
                 {% endfor %}
               </ul>
             </div>
-            <p class="pf-row__summary">{{ item.summary }}</p>
+            <p class="pf-muted">{{ item.summary }}</p>
           </div>
 
-          <div class="pf-row__action">
-            {% if item.url != "" and item.placeholder != true %}
-              <a class="pf-link-pill" href="{{ item.url }}" target="_blank" rel="noopener">
-                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "github" }}
-              </a>
-            {% else %}
-              <span class="pf-link-pill pf-link-pill--tbd" title="add url in _data/portfolio.yml">
-                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "github" }} (link tbd)
-              </span>
-            {% endif %}
-          </div>
+          {% if item.url != "" and item.placeholder != true %}
+            <a class="pf-btn pf-btn--sm" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.link_label | default: "GitHub" }}</a>
+          {% else %}
+            <span class="pf-btn pf-btn--sm pf-btn--tbd">{{ item.link_label }}</span>
+          {% endif %}
         </article>
       {% endfor %}
     </div>
   </section>
 
-  <!-- 4. Experience & Skills Snapshot -->
+  <!-- 4. Experience & Skills -->
   <section class="pf-section" id="experience">
-    <header class="pf-section-head">
-      <h2>experience &amp; skills</h2>
-      <p>labs, teaching, and the tools i poke at most.</p>
-    </header>
+    <h2>{{ pf.sections.experience_title }}</h2>
+    {% if pf.sections.experience_subtitle != "" %}
+      <p class="pf-muted">{{ pf.sections.experience_subtitle }}</p>
+    {% endif %}
 
     <div class="pf-split">
-      <div class="pf-timeline">
+      <div class="pf-stack">
         {% for role in pf.experience %}
-          <article class="pf-role">
-            <div class="pf-role__head">
-              <h3>{{ role.role }}</h3>
-              <span class="pf-dates">{{ role.dates }}</span>
+          <article class="pf-box">
+            <div class="pf-card__head">
+              <h3>{{ role.org }}</h3>
+              <span class="pf-muted">{{ role.dates }}</span>
             </div>
-            <p class="pf-org">{{ role.org }}</p>
-            <p class="pf-role__summary">{{ role.summary }}</p>
+            <p class="pf-muted">{{ role.role }}</p>
+            <p>{{ role.summary }}</p>
           </article>
         {% endfor %}
       </div>
 
-      <div class="pf-skills">
+      <div class="pf-box pf-stack">
         {% for group in pf.skill_groups %}
-          <div class="pf-skill-group">
+          <div>
             <h3>{{ group.label }}</h3>
             <ul class="pf-tags">
               {% for skill in group.items %}
@@ -201,3 +160,48 @@ classes: wide
   </section>
 
 </div>
+
+<script>
+  (function () {
+    var CYCLE_MS = 7000; // Change cycle speed here (milliseconds)
+    var root = document.querySelector("[data-showcase]");
+    if (!root) return;
+
+    var slides = root.querySelectorAll("[data-slide]");
+    var dots = root.querySelectorAll("[data-goto]");
+    var index = 0;
+    var timer = null;
+
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (el, i) { el.classList.toggle("is-active", i === index); });
+      dots.forEach(function (el, i) { el.classList.toggle("is-active", i === index); });
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function start() {
+      stop();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(function () { show(index + 1); }, CYCLE_MS);
+    }
+
+    root.querySelector("[data-prev]").addEventListener("click", function () { show(index - 1); start(); });
+    root.querySelector("[data-next]").addEventListener("click", function () { show(index + 1); start(); });
+    dots.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        show(parseInt(btn.getAttribute("data-goto"), 10));
+        start();
+      });
+    });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", start);
+
+    start();
+  })();
+</script>

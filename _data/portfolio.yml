@@ -1,151 +1,96 @@
 # =============================================================================
-# Portfolio Content Data (Single Source of Truth)
-# =============================================================================
-# Drop 5-10s looping MP4/WebM/GIF recordings into /assets/media/ and set each
-# project's `media.src` to switch automatically from the placeholder to motion.
+# Portfolio Data — search for "PLACEHOLDER" to find everything to replace.
 # =============================================================================
 
 hero:
   name: "Isaac Eckardt"
+  eyebrow: "[PLACEHOLDER: short status line, or leave blank to hide]"
   tagline: "CS Senior at University of Missouri (May 2027) — Unity Gameplay Developer, Technical Artist, and Software Engineer. Open to relocation."
-  status: "Class of 2027 · Open to Game Dev, Tech Art & SWE Roles"
-  email: "isaacmatheweckardt@gmail.com"
+  resumes:
+    - label: "Game Dev / Tech Art Resume (PDF)"
+      url: "/assets/docs/resume-gamedev.pdf" # PLACEHOLDER: drop PDF in assets/docs/resume-gamedev.pdf
+    - label: "SWE Resume (PDF)"
+      url: "/assets/docs/resume-swe.pdf" # PLACEHOLDER: drop PDF in assets/docs/resume-swe.pdf
   links:
     - label: "GitHub"
       url: "https://github.com/izimonster"
-      icon: "fab fa-github"
       external: true
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/isaac-eckardt-25a70290/"
-      icon: "fab fa-linkedin"
       external: true
     - label: "isaacmatheweckardt@gmail.com"
       url: "mailto:isaacmatheweckardt@gmail.com"
-      icon: "fas fa-envelope"
       external: false
-  resumes:
-    # Drop final PDFs into assets/docs/ matching these paths (or edit the URLs below).
-    - label: "Game Dev / Tech Art Resume (PDF)"
-      url: "/assets/docs/resume-gamedev.pdf"
-      icon: "fas fa-gamepad"
-      primary: true
-    - label: "SWE Resume (PDF)"
-      url: "/assets/docs/resume-swe.pdf"
-      icon: "fas fa-file-code"
-      primary: false
+
+# Section headers & sublines (leave subtitle blank to hide it)
+sections:
+  featured_title: "Featured Projects"
+  featured_subtitle: "[PLACEHOLDER: featured projects subtitle]"
+  engineering_title: "Other Engineering Projects"
+  engineering_subtitle: "[PLACEHOLDER: engineering projects subtitle]"
+  experience_title: "Experience & Skills"
+  experience_subtitle: "[PLACEHOLDER: experience & skills subtitle]"
 
 # -----------------------------------------------------------------------------
-# Featured Projects (Visual-First Showcase Grid)
-# -----------------------------------------------------------------------------
-# To replace a placeholder with a looping clip:
-#   1. Put the file in assets/media/ (e.g., assets/media/nyctomorphia.mp4)
-#   2. Set `media.src` to "/assets/media/nyctomorphia.mp4" (or .webm / .gif)
+# Featured Projects (Big auto-cycling showcase -> clicks through to detail page)
+# Drop 5-10s MP4/WebM/GIF into assets/media/ and set `media.src` to switch
+# automatically from the placeholder box to the clip.
 # -----------------------------------------------------------------------------
 featured_projects:
-  - id: "the-things-left-behind"
-    title: "The Things Left Behind"
-    badge: "Shipped on Steam"
+  - title: "The Things Left Behind"
+    page_url: "/projects/the-things-left-behind/"
+    short_desc: "Shipped 2D narrative game on Steam — C# gameplay systems, Pixel Crushers Dialogue integration, UI, shaders, and animations."
     media:
-      src: "" # TODO: e.g. "/assets/media/the-things-left-behind.mp4"
-      poster: "" # Optional static thumbnail while video loads
+      src: "" # PLACEHOLDER: e.g. "/assets/media/the-things-left-behind.mp4"
       alt: "The Things Left Behind gameplay clip"
-      placeholder_label: "DROP 5–10s GAMEPLAY / SHADER CLIP"
-      placeholder_file: "assets/media/the-things-left-behind.mp4"
+      placeholder_text: "[PLACEHOLDER: big 16:9 looping GIF/MP4 — assets/media/the-things-left-behind.mp4]"
     tags:
       - "C#"
       - "Unity"
       - "Shaders"
       - "Shipped on Steam"
-    bullets:
-      - "Shipped 2D narrative game built at the Information Experience Lab."
-      - "Engineered C# gameplay scripts, state machines, and event triggers interfacing with Pixel Crushers Dialogue System."
-      - "Built core UI, custom shaders, particle effects, and Photoshop-authored animations; ramped up mid-production to reverse-engineer existing systems ahead of launch."
-    links:
-      - label: "Steam"
-        url: "" # TODO: Add Steam store URL
-        icon: "fab fa-steam"
-        placeholder: true
 
-  - id: "mizzou-rush"
-    title: "Mizzou Rush"
-    badge: "Adroit Studios"
+  - title: "Mizzou Rush"
+    page_url: "/projects/mizzourush/"
+    short_desc: "Unity 3D endless runner built at Adroit Studios with ScriptableObject region tooling and a Google Apps Script leaderboard API."
     media:
-      src: "" # TODO: e.g. "/assets/media/mizzou-rush.mp4"
-      poster: "/assets/images/mizzourush1.png"
-      alt: "Mizzou Rush endless runner gameplay clip"
-      placeholder_label: "DROP 5–10s RUNNER & TOOLING CLIP"
-      placeholder_file: "assets/media/mizzou-rush.mp4"
+      src: "" # PLACEHOLDER: e.g. "/assets/media/mizzou-rush.mp4"
+      alt: "Mizzou Rush gameplay clip"
+      placeholder_text: "[PLACEHOLDER: big 16:9 looping GIF/MP4 — assets/media/mizzou-rush.mp4]"
     tags:
       - "C#"
       - "Unity"
       - "ScriptableObjects"
       - "Google Apps Script"
-    bullets:
-      - "Unity 3D endless runner built at Adroit Studios Gaming Lab."
-      - "Architected modular ScriptableObjects for tilesets and region features with custom Unity Inspector tooling so non-programmers can configure procedural generation per area."
-      - "Built a JSON-backed scoreboard and settings pipeline connected to a Google Apps Script API for State Fair demos."
-    links:
-      - label: "Play on Itch.io"
-        url: "https://adroitmu.itch.io/college-runner"
-        icon: "fab fa-itch-io"
-        external: true
-      - label: "Screenshots"
-        url: "/projects/mizzourush/"
-        icon: "fas fa-images"
-        external: false
 
-  - id: "nyctomorphia"
-    title: "Nyctomorphia (In Progress)"
-    badge: "Senior Capstone"
+  - title: "Nyctomorphia (In Progress)"
+    page_url: "/projects/nyctomorphia/"
+    short_desc: "Senior capstone 3D monochrome stealth-puzzle game powered by a custom Unity URP two-tone Shader Graph / HLSL pipeline."
     media:
-      src: "" # TODO: e.g. "/assets/media/nyctomorphia.mp4"
-      poster: ""
-      alt: "Nyctomorphia two-tone URP stealth-puzzle clip"
-      placeholder_label: "DROP 5–10s SHADOW / URP SHADER CLIP"
-      placeholder_file: "assets/media/nyctomorphia.mp4"
+      src: "" # PLACEHOLDER: e.g. "/assets/media/nyctomorphia.mp4"
+      alt: "Nyctomorphia gameplay clip"
+      placeholder_text: "[PLACEHOLDER: big 16:9 looping GIF/MP4 — assets/media/nyctomorphia.mp4]"
     tags:
       - "C#"
       - "Unity URP"
       - "Shader Graph"
       - "HLSL"
       - "Blender"
-    bullets:
-      - "Senior capstone 3D monochrome stealth-puzzle game centered on shadow-traversal and dynamic light manipulation."
-      - "Built a custom two-tone rendering pipeline in Unity URP using Shader Graph and HLSL to drive core puzzle mechanics."
-      - "Modeled low-poly environments and characters in Blender."
-    links:
-      - label: "GitHub / Devlog"
-        url: "" # TODO: Add repo or devlog URL
-        icon: "fab fa-github"
-        placeholder: true
 
-  - id: "dungeon-generator"
-    title: "Dungeon Generator"
-    badge: "Procedural Tech Demo"
+  - title: "Dungeon Generator"
+    page_url: "/projects/dungeon-generator/"
+    short_desc: "Procedural tile-based interior generator in Unity using A* pathfinding, Delaunay triangulation, and NavMesh pursuit AI."
     media:
-      src: "" # TODO: e.g. "/assets/media/dungeon-generator.mp4"
-      poster: ""
-      alt: "Dungeon Generator procedural generation and NavMesh AI clip"
-      placeholder_label: "DROP 5–10s GENERATION & AI CLIP"
-      placeholder_file: "assets/media/dungeon-generator.mp4"
+      src: "" # PLACEHOLDER: e.g. "/assets/media/dungeon-generator.mp4"
+      alt: "Dungeon Generator clip"
+      placeholder_text: "[PLACEHOLDER: big 16:9 looping GIF/MP4 — assets/media/dungeon-generator.mp4]"
     tags:
       - "C#"
       - "Unity"
       - "Algorithms"
-    bullets:
-      - "Implemented A* pathfinding and Delaunay triangulation to procedurally generate interconnected, traversable tile-based interiors."
-      - "Integrated Unity NavMesh for dynamic pursuit AI across generated rooms."
-      - "Designed as a reusable C# / Unity generation module with inspectable room graphs and corridor routing."
-    links:
-      - label: "GitHub"
-        url: "" # TODO: Add GitHub repo URL
-        icon: "fab fa-github"
-        placeholder: true
 
 # -----------------------------------------------------------------------------
-# Other Engineering Projects (Compact SWE List)
-# -----------------------------------------------------------------------------
-# Add 1-2 more items anytime by copying one block below.
+# Other Engineering Projects (copy a block to add 1-2 more)
 # -----------------------------------------------------------------------------
 engineering_projects:
   - title: "Hospital Scheduling API & Database"
@@ -154,78 +99,39 @@ engineering_projects:
       - "Python"
       - "Flask"
       - "MySQL"
-    url: "" # TODO: Add GitHub repo URL
-    link_label: "GitHub"
+    url: "" # PLACEHOLDER: GitHub URL
+    link_label: "[PLACEHOLDER: GitHub link]"
     placeholder: true
 
-  # - title: "POPL Language Parser (ANTLR4)"
-  #   summary: "Custom lexer and grammar specification parsing control flow, expressions, and statements."
-  #   tags: ["Python", "ANTLR4", "Compilers"]
-  #   url: "https://github.com/izimonster/..."
-  #   link_label: "GitHub"
-
-  # - title: "Risk of Rain 2 Character Mod"
-  #   summary: "Reverse-engineered C#/Unity assembly hooks to inject custom character assets and gameplay abilities."
-  #   tags: ["C#", "Unity", "Reverse Engineering"]
-  #   url: "https://github.com/izimonster/..."
-  #   link_label: "GitHub"
-
-  # - title: "Unity Netcode Multiplayer Prototype"
-  #   summary: "Client-server arcade clone built with Unity Netcode for GameObjects for state synchronization and lobby handling."
-  #   tags: ["C#", "Unity NGO", "Networking"]
+  # - title: "[PLACEHOLDER: Project Name]"
+  #   summary: "[PLACEHOLDER: 1-2 line summary]"
+  #   tags: ["Tag 1", "Tag 2"]
   #   url: "https://github.com/izimonster/..."
   #   link_label: "GitHub"
 
 # -----------------------------------------------------------------------------
-# Experience Snapshot (Concise Timeline)
+# Experience & Skills Snapshot
 # -----------------------------------------------------------------------------
 experience:
-  - role: "Unity Gameplay & Technical Artist"
-    org: "Information Experience Lab · University of Missouri"
-    dates: "2025 – Present" # TODO: Adjust exact start/end dates
-    summary: "Shipped The Things Left Behind on Steam; built C# gameplay and Pixel Crushers dialogue systems, core UI, custom shaders, particle effects, and animations."
+  - role: "[PLACEHOLDER: Role title]"
+    org: "Information Experience Lab"
+    dates: "[PLACEHOLDER: Dates]"
+    summary: "[PLACEHOLDER: 1-2 line summary of work at Information Experience Lab]"
 
-  - role: "Junior Developer"
-    org: "Adroit Studios Gaming Lab · University of Missouri"
+  - role: "[PLACEHOLDER: Role title]"
+    org: "Adroit Studios Gaming Lab"
     dates: "Dec 2023 – Present"
-    summary: "Built Mizzou Rush in Unity with modular ScriptableObject/Inspector tooling and a Google Apps Script leaderboard pipeline; onboarded interns and mentored Unity workshops."
+    summary: "[PLACEHOLDER: 1-2 line summary of work at Adroit Studios Gaming Lab]"
 
-  - role: "Coding Instructor"
-    org: "Code Ninjas · Columbia, MO"
+  - role: "[PLACEHOLDER: Role title]"
+    org: "Code Ninjas"
     dates: "Oct 2021 – Present"
-    summary: "Taught CS fundamentals and real-time debugging in C#, JavaScript, Lua, Unity, and Roblox Studio to students building their own games."
+    summary: "[PLACEHOLDER: 1-2 line summary of work at Code Ninjas]"
 
-# -----------------------------------------------------------------------------
-# Grouped Skills Snapshot
-# -----------------------------------------------------------------------------
 skill_groups:
   - label: "Languages"
-    items:
-      - "C#"
-      - "C++"
-      - "Python"
-      - "SQL"
-      - "HLSL"
-      - "JavaScript"
-      - "Lua"
-      - "HTML/CSS"
-      - "Bash"
-
-  - label: "Engine & Tech Art"
-    items:
-      - "Unity (2D/3D, URP)"
-      - "Shader Graph"
-      - "ScriptableObjects & Inspector Tooling"
-      - "NavMesh & Unity NGO"
-      - "Blender"
-      - "Photoshop"
-
-  - label: "Tools & Backend"
-    items:
-      - "Git"
-      - "Perforce"
-      - "Flask"
-      - "MySQL"
-      - "Linux"
-      - "Google Apps Script"
-      - "Pixel Crushers Dialogue System"
+    items: ["C#", "C++", "Python", "SQL", "HLSL", "JavaScript", "Lua", "HTML/CSS", "Bash"]
+  - label: "Engine / Tech Art"
+    items: ["Unity (2D/3D, URP)", "Shader Graph", "ScriptableObjects", "NavMesh", "Blender", "Photoshop"]
+  - label: "Tools"
+    items: ["Git", "Perforce", "Flask", "MySQL", "Linux", "Google Apps Script"]
