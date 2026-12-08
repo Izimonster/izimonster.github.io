@@ -1,5 +1,5 @@
 ---
-title: "Isaac Eckardt"
+title: "isaac eckardt"
 layout: splash
 permalink: /
 classes: wide
@@ -11,33 +11,47 @@ classes: wide
 
   <!-- 1. Hero -->
   <section class="pf-hero" id="top">
-    <p class="pf-eyebrow">{{ pf.hero.status }}</p>
-    <h1 class="pf-name">{{ pf.hero.name }}</h1>
-    <p class="pf-tagline">{{ pf.hero.tagline }}</p>
-
-    <div class="pf-actions">
-      {% for r in pf.hero.resumes %}
-        <a class="pf-btn {% if r.primary %}pf-btn--primary{% else %}pf-btn--secondary{% endif %}"
-           href="{{ r.url | relative_url }}" target="_blank" rel="noopener">
-          <i class="{{ r.icon }}" aria-hidden="true"></i> {{ r.label }}
-        </a>
-      {% endfor %}
+    <div class="pf-blobs" aria-hidden="true">
+      <span class="pf-blob pf-blob--1"></span>
+      <span class="pf-blob pf-blob--2"></span>
+      <span class="pf-blob pf-blob--3"></span>
     </div>
 
-    <div class="pf-links">
-      {% for link in pf.hero.links %}
-        <a class="pf-text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>
-          <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
-        </a>
-      {% endfor %}
+    <div class="pf-hero__inner">
+      <p class="pf-eyebrow"><span class="pf-dot" aria-hidden="true"></span> {{ pf.hero.status }}</p>
+      <h1 class="pf-name">{{ pf.hero.name }}</h1>
+      <p class="pf-tagline">{{ pf.hero.tagline }}</p>
+
+      <div class="pf-actions">
+        {% for r in pf.hero.resumes %}
+          <a class="pf-btn {% if r.primary %}pf-btn--primary{% else %}pf-btn--secondary{% endif %}"
+             href="{{ r.url | relative_url }}" target="_blank" rel="noopener">
+            <i class="{{ r.icon }}" aria-hidden="true"></i> {{ r.label }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <div class="pf-links">
+        {% for link in pf.hero.links %}
+          <a class="pf-text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>
+            <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
+          </a>
+        {% endfor %}
+      </div>
     </div>
+
+    <!-- Goopy drip edge melting into the page background -->
+    <svg class="pf-drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 C90,12 115,44 165,44 C215,44 225,14 295,14 C350,14 365,64 405,64 C445,64 452,16 520,16 C590,16 615,38 665,38 C715,38 730,14 805,14 C860,14 872,56 912,56 C952,56 960,16 1035,16 C1100,16 1135,34 1200,20 L1200,72 L0,72 Z"/>
+      <path class="pf-drip__edge" d="M0,12 C90,12 115,44 165,44 C215,44 225,14 295,14 C350,14 365,64 405,64 C445,64 452,16 520,16 C590,16 615,38 665,38 C715,38 730,14 805,14 C860,14 872,56 912,56 C952,56 960,16 1035,16 C1100,16 1135,34 1200,20"/>
+    </svg>
   </section>
 
   <!-- 2. Featured Projects -->
   <section class="pf-section" id="featured">
     <header class="pf-section-head">
-      <h2>Featured Projects</h2>
-      <p>Game development, Unity systems, and technical art.</p>
+      <h2>featured projects</h2>
+      <p>unity gameplay, shaders, tooling &amp; general interactive goo.</p>
     </header>
 
     <div class="pf-grid">
@@ -57,7 +71,8 @@ classes: wide
               {% endif %}
             {% else %}
               <div class="pf-placeholder">
-                <span class="pf-placeholder__badge">16:9 LOOP · MP4 / GIF</span>
+                <span class="pf-glorp-icon" aria-hidden="true"></span>
+                <span class="pf-placeholder__badge">16:9 loop · mp4 / gif</span>
                 <span class="pf-placeholder__title">{{ project.media.placeholder_label }}</span>
                 <code class="pf-placeholder__path">{{ project.media.placeholder_file }}</code>
               </div>
@@ -72,7 +87,7 @@ classes: wide
               {% endif %}
             </div>
 
-            <ul class="pf-tags" aria-label="Technologies">
+            <ul class="pf-tags" aria-label="technologies">
               {% for tag in project.tags %}
                 <li>{{ tag }}</li>
               {% endfor %}
@@ -98,8 +113,8 @@ classes: wide
                       </a>
                     {% endif %}
                   {% else %}
-                    <span class="pf-link-pill pf-link-pill--tbd" title="Add URL in _data/portfolio.yml">
-                      <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }} (Link TBD)
+                    <span class="pf-link-pill pf-link-pill--tbd" title="add url in _data/portfolio.yml">
+                      <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }} (link tbd)
                     </span>
                   {% endif %}
                 {% endfor %}
@@ -114,8 +129,8 @@ classes: wide
   <!-- 3. Other Engineering Projects -->
   <section class="pf-section" id="engineering">
     <header class="pf-section-head">
-      <h2>Other Engineering Projects</h2>
-      <p>Backend, databases, and general software engineering.</p>
+      <h2>other engineering projects</h2>
+      <p>backend, databases, and non-game software engineering.</p>
     </header>
 
     <div class="pf-list">
@@ -124,7 +139,7 @@ classes: wide
           <div class="pf-row__main">
             <div class="pf-row__top">
               <h3>{{ item.title }}</h3>
-              <ul class="pf-tags" aria-label="Technologies">
+              <ul class="pf-tags" aria-label="technologies">
                 {% for tag in item.tags %}
                   <li>{{ tag }}</li>
                 {% endfor %}
@@ -136,11 +151,11 @@ classes: wide
           <div class="pf-row__action">
             {% if item.url != "" and item.placeholder != true %}
               <a class="pf-link-pill" href="{{ item.url }}" target="_blank" rel="noopener">
-                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "GitHub" }}
+                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "github" }}
               </a>
             {% else %}
-              <span class="pf-link-pill pf-link-pill--tbd" title="Add URL in _data/portfolio.yml">
-                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "GitHub" }} (Link TBD)
+              <span class="pf-link-pill pf-link-pill--tbd" title="add url in _data/portfolio.yml">
+                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "github" }} (link tbd)
               </span>
             {% endif %}
           </div>
@@ -152,8 +167,8 @@ classes: wide
   <!-- 4. Experience & Skills Snapshot -->
   <section class="pf-section" id="experience">
     <header class="pf-section-head">
-      <h2>Experience &amp; Skills</h2>
-      <p>Lab work, teaching, and core toolkit.</p>
+      <h2>experience &amp; skills</h2>
+      <p>labs, teaching, and the tools i poke at most.</p>
     </header>
 
     <div class="pf-split">
