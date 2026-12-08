@@ -1,0 +1,188 @@
+---
+title: "Isaac Eckardt"
+layout: splash
+permalink: /
+classes: wide
+---
+
+{% assign pf = site.data.portfolio %}
+
+<div class="pf">
+
+  <!-- 1. Hero -->
+  <section class="pf-hero" id="top">
+    <p class="pf-eyebrow">{{ pf.hero.status }}</p>
+    <h1 class="pf-name">{{ pf.hero.name }}</h1>
+    <p class="pf-tagline">{{ pf.hero.tagline }}</p>
+
+    <div class="pf-actions">
+      {% for r in pf.hero.resumes %}
+        <a class="pf-btn {% if r.primary %}pf-btn--primary{% else %}pf-btn--secondary{% endif %}"
+           href="{{ r.url | relative_url }}" target="_blank" rel="noopener">
+          <i class="{{ r.icon }}" aria-hidden="true"></i> {{ r.label }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="pf-links">
+      {% for link in pf.hero.links %}
+        <a class="pf-text-link" href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>
+          <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 2. Featured Projects -->
+  <section class="pf-section" id="featured">
+    <header class="pf-section-head">
+      <h2>Featured Projects</h2>
+      <p>Game development, Unity systems, and technical art.</p>
+    </header>
+
+    <div class="pf-grid">
+      {% for project in pf.featured_projects %}
+        <article class="pf-card">
+          <div class="pf-media">
+            {% assign src = project.media.src | strip %}
+            {% if src != "" %}
+              {% if src contains ".mp4" or src contains ".webm" %}
+                <video autoplay loop muted playsinline preload="metadata"
+                       {% if project.media.poster != "" %}poster="{{ project.media.poster | relative_url }}"{% endif %}
+                       aria-label="{{ project.media.alt }}">
+                  <source src="{{ src | relative_url }}">
+                </video>
+              {% else %}
+                <img src="{{ src | relative_url }}" alt="{{ project.media.alt }}" loading="lazy">
+              {% endif %}
+            {% else %}
+              <div class="pf-placeholder">
+                <span class="pf-placeholder__badge">16:9 LOOP · MP4 / GIF</span>
+                <span class="pf-placeholder__title">{{ project.media.placeholder_label }}</span>
+                <code class="pf-placeholder__path">{{ project.media.placeholder_file }}</code>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="pf-card__body">
+            <div class="pf-card__head">
+              <h3>{{ project.title }}</h3>
+              {% if project.badge %}
+                <span class="pf-badge">{{ project.badge }}</span>
+              {% endif %}
+            </div>
+
+            <ul class="pf-tags" aria-label="Technologies">
+              {% for tag in project.tags %}
+                <li>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+
+            <ul class="pf-bullets">
+              {% for bullet in project.bullets %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+
+            {% if project.links %}
+              <div class="pf-card__links">
+                {% for link in project.links %}
+                  {% if link.url != "" and link.placeholder != true %}
+                    {% if link.external %}
+                      <a class="pf-link-pill" href="{{ link.url }}" target="_blank" rel="noopener">
+                        <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
+                      </a>
+                    {% else %}
+                      <a class="pf-link-pill" href="{{ link.url | relative_url }}">
+                        <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
+                      </a>
+                    {% endif %}
+                  {% else %}
+                    <span class="pf-link-pill pf-link-pill--tbd" title="Add URL in _data/portfolio.yml">
+                      <i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }} (Link TBD)
+                    </span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 3. Other Engineering Projects -->
+  <section class="pf-section" id="engineering">
+    <header class="pf-section-head">
+      <h2>Other Engineering Projects</h2>
+      <p>Backend, databases, and general software engineering.</p>
+    </header>
+
+    <div class="pf-list">
+      {% for item in pf.engineering_projects %}
+        <article class="pf-row">
+          <div class="pf-row__main">
+            <div class="pf-row__top">
+              <h3>{{ item.title }}</h3>
+              <ul class="pf-tags" aria-label="Technologies">
+                {% for tag in item.tags %}
+                  <li>{{ tag }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            <p class="pf-row__summary">{{ item.summary }}</p>
+          </div>
+
+          <div class="pf-row__action">
+            {% if item.url != "" and item.placeholder != true %}
+              <a class="pf-link-pill" href="{{ item.url }}" target="_blank" rel="noopener">
+                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "GitHub" }}
+              </a>
+            {% else %}
+              <span class="pf-link-pill pf-link-pill--tbd" title="Add URL in _data/portfolio.yml">
+                <i class="fab fa-github" aria-hidden="true"></i> {{ item.link_label | default: "GitHub" }} (Link TBD)
+              </span>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 4. Experience & Skills Snapshot -->
+  <section class="pf-section" id="experience">
+    <header class="pf-section-head">
+      <h2>Experience &amp; Skills</h2>
+      <p>Lab work, teaching, and core toolkit.</p>
+    </header>
+
+    <div class="pf-split">
+      <div class="pf-timeline">
+        {% for role in pf.experience %}
+          <article class="pf-role">
+            <div class="pf-role__head">
+              <h3>{{ role.role }}</h3>
+              <span class="pf-dates">{{ role.dates }}</span>
+            </div>
+            <p class="pf-org">{{ role.org }}</p>
+            <p class="pf-role__summary">{{ role.summary }}</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="pf-skills">
+        {% for group in pf.skill_groups %}
+          <div class="pf-skill-group">
+            <h3>{{ group.label }}</h3>
+            <ul class="pf-tags">
+              {% for skill in group.items %}
+                <li>{{ skill }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+</div>

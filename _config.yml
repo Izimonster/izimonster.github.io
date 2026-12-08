@@ -12,19 +12,19 @@
 
 # theme                  : "minimal-mistakes-jekyll"
 remote_theme           : "mmistakes/minimal-mistakes"
-minimal_mistakes_skin    : "default" # "default", "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
+minimal_mistakes_skin    : "dark" # "default", "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 
 # Site Settings
 locale                   : "en-US"
 rtl                      : # true, false (default) # turns direction of the page into right to left for RTL languages
-title                    : "Isaac's Portfolio"
-title_separator          : " - "
-subtitle                 : ""
+title                    : "Isaac Eckardt"
+title_separator          : " — "
+subtitle                 : "Game Dev · Tech Art · SWE"
 name                     : "Isaac Eckardt"
-description              : "Isaac's wonderful portfolio. Wonderful might be a stretch, actually, it's pretty mediocre. 6/10 at best."
-url                      : #"https://izimonster.github.io"
-baseurl                  : # the subpath of your site, e.g. "/blog"
-repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
+description              : "CS Senior at University of Missouri (May 2027) — Unity Gameplay Developer, Technical Artist, and Software Engineer."
+url                      : "https://izimonster.github.io"
+baseurl                  : ""
+repository               : "Izimonster/izimonster.github.io"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
 masthead_title           : # overrides the website title displayed in the masthead, use " " for no title
@@ -67,7 +67,7 @@ reCaptcha:
   secret                 :
 atom_feed:
   path                   : # blank (default) uses feed.xml
-  hide                   : # true, false (default)
+  hide                   : true
 search                   : # true, false (default)
 search_full_content      : # true, false (default)
 search_provider          : # lunr (default), algolia, google
@@ -115,56 +115,35 @@ analytics:
 author:
   name             : "Isaac Eckardt"
   avatar           : # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
-  bio              : "CS Major"
-  location         : "Columbia, MO"
-  email            : "iebd6@umsystem.edu"
+  bio              : "CS Senior at University of Missouri (May 2027) — Unity Gameplay Developer, Technical Artist, and Software Engineer. Open to relocation."
+  location         : "Columbia, MO · Open to relocation"
+  email            : "isaacmatheweckardt@gmail.com"
   links:
-    - label: "Email"
-      icon: "fas fa-fw fa-envelope-square"
-      # url: ""
-    - label: "Website"
-      icon: "fas fa-fw fa-link"
-      url: "github.izimonster.io"
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      # url: "https://twitter.com/"
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook-square"
-      # url: "https://facebook.com/"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/izimonster"
     - label: "LinkedIn"
       icon: "fab fa-fw fa-linkedin"
       url: "https://www.linkedin.com/in/isaac-eckardt-25a70290/"
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      # url: "https://instagram.com/"
-    - label: "Resume"
-      icon: "fas fa-fw fa-briefcase"
-      url: "/assets/docs/resume.pdf"
+    - label: "Game Dev / Tech Art Resume"
+      icon: "fas fa-fw fa-file-pdf"
+      url: "/assets/docs/resume-gamedev.pdf"
+    - label: "SWE Resume"
+      icon: "fas fa-fw fa-file-code"
+      url: "/assets/docs/resume-swe.pdf"
 
 # Site Footer
 footer:
   links:
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      # url:
-    - label: "Facebook"
-      icon: "fab fa-fw fa-facebook-square"
-      # url:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
-      # url:
-    - label: "GitLab"
-      icon: "fab fa-fw fa-gitlab"
-      # url:
-    - label: "Bitbucket"
-      icon: "fab fa-fw fa-bitbucket"
-      # url:
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      # url:
+      url: "https://github.com/izimonster"
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/isaac-eckardt-25a70290/"
+    - label: "Email"
+      icon: "fas fa-fw fa-envelope"
+      url: "mailto:isaacmatheweckardt@gmail.com"
   since: "2025"
 
 

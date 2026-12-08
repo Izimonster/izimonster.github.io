@@ -4,8 +4,10 @@ layout: "single"
 permalink: /about/
 ---
 
-I'm a junior Computer Science student who has hands-on experience with the Unity-Blender workflow. Through my work at the University's Adroit Gaming Lab, I've collaborated with a team on developing a Unity project. Outside of that, I've spent a lot of time on the educational side of game development, helping kids make games at Code Ninjas and assisting with game development workshops. When I can find the time, I work on games of my own, usually learning a lot more than I can finish.
+I'm a Computer Science senior at the University of Missouri (May 2027) focused on Unity gameplay development, technical art, and software engineering.
 
-Creatively, I find video games a fascinating medium to explore narratives and worlds. The best games, to me, are those that leave the player thinking about them years after playing.
+Through my work at the **Information Experience Lab** (where I helped ship *The Things Left Behind* on Steam) and **Adroit Studios Gaming Lab** (building *Mizzou Rush* and custom Unity Editor tooling), I enjoy sitting at the intersection of gameplay engineering, shaders, and designer-friendly pipelines. Outside of lab work, I teach game development and real-time debugging at **Code Ninjas**.
 
-I'm currently looking for internships and junior roles for the Summer of 2026.
+Creatively, I find video games a fascinating medium to explore narratives and worlds—especially games that stay with the player years after playing.
+
+I'm currently targeting Class of 2027 **Game Development**, **Technical Art**, and **Software Engineering** roles and am open to relocation.

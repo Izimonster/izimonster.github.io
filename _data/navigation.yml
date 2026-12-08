@@ -1,6 +1,10 @@
-# main links
+# Main top navigation links
 main:
-  - title: "About Me"
+  - title: "Showcase"
+    url: /#featured
+  - title: "Engineering"
+    url: /#engineering
+  - title: "Experience"
+    url: /#experience
+  - title: "About"
     url: /about/
-  - title: "My Projects"
-    url: /projects/
