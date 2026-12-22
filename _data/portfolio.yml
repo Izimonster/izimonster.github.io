@@ -6,6 +6,7 @@ hero:
   name: "Isaac Eckardt"
   eyebrow: "[PLACEHOLDER: short status line, or leave blank to hide]"
   tagline: "CS Senior at University of Missouri (May 2027) — Unity Gameplay Developer, Technical Artist, and Software Engineer. Open to relocation."
+  about: "[PLACEHOLDER: 2-3 sentence About Me blurb — e.g. Unity gameplay/tools dev at Adroit Studios & Information Experience Lab (shipped The Things Left Behind on Steam) and coding instructor at Code Ninjas.]"
   resumes:
     - label: "Game Dev / Tech Art Resume (PDF)"
       url: "/assets/docs/resume-gamedev.pdf" # PLACEHOLDER: drop PDF in assets/docs/resume-gamedev.pdf

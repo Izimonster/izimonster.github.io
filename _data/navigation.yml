@@ -1,10 +1,8 @@
-# Main top navigation links
+# Main top navigation links (single-page layout)
 main:
   - title: "Showcase"
     url: /#featured
   - title: "Engineering"
     url: /#engineering
-  - title: "Experience"
-    url: /#experience
-  - title: "About"
-    url: /about/
+  - title: "All Projects"
+    url: /projects/

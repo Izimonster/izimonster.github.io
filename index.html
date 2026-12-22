@@ -7,147 +7,56 @@ classes: wide
 
 {% assign pf = site.data.portfolio %}
 
-<div class="pf">
+<div class="pf-layout">
 
-  <!-- 1. Hero -->
-  <section class="pf-hero" id="top">
-    {% if pf.hero.eyebrow != "" %}
-      <p class="pf-muted">{{ pf.hero.eyebrow }}</p>
-    {% endif %}
-    <h1 class="pf-name">{{ pf.hero.name }}</h1>
-    <p class="pf-tagline">{{ pf.hero.tagline }}</p>
+  <!-- LEFT COLUMN: Info, About Me, Resumes, Links, Experience & Skills -->
+  <aside class="pf-left" id="about">
+    <section class="pf-panel">
+      {% if pf.hero.eyebrow != "" %}
+        <p class="pf-muted pf-eyebrow">{{ pf.hero.eyebrow }}</p>
+      {% endif %}
+      <h1 class="pf-name">{{ pf.hero.name }}</h1>
+      <p class="pf-tagline">{{ pf.hero.tagline }}</p>
+      {% if pf.hero.about != "" %}
+        <p class="pf-about">{{ pf.hero.about }}</p>
+      {% endif %}
 
-    <div class="pf-row-wrap">
-      {% for r in pf.hero.resumes %}
-        <a class="pf-btn" href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.label }}</a>
-      {% endfor %}
-    </div>
-
-    <div class="pf-row-wrap pf-links">
-      {% for link in pf.hero.links %}
-        <a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>
-      {% endfor %}
-    </div>
-  </section>
-
-  <!-- 2. Featured Projects (Big auto-cycling showcase) -->
-  <section class="pf-section" id="featured">
-    <h2>{{ pf.sections.featured_title }}</h2>
-    {% if pf.sections.featured_subtitle != "" %}
-      <p class="pf-muted">{{ pf.sections.featured_subtitle }}</p>
-    {% endif %}
-
-    <div class="pf-showcase" data-showcase>
-      {% for project in pf.featured_projects %}
-        <a class="pf-slide{% if forloop.first %} is-active{% endif %}"
-           href="{{ project.page_url | relative_url }}"
-           data-slide="{{ forloop.index0 }}">
-          <div class="pf-media">
-            {% assign src = project.media.src | strip %}
-            {% if src != "" %}
-              {% if src contains ".mp4" or src contains ".webm" %}
-                <video autoplay loop muted playsinline preload="metadata" aria-label="{{ project.media.alt }}">
-                  <source src="{{ src | relative_url }}">
-                </video>
-              {% else %}
-                <img src="{{ src | relative_url }}" alt="{{ project.media.alt }}" loading="lazy">
-              {% endif %}
-            {% else %}
-              <div class="pf-placeholder">{{ project.media.placeholder_text }}</div>
-            {% endif %}
-          </div>
-
-          <div class="pf-slide__caption">
-            <div class="pf-card__head">
-              <h3>{{ project.title }}</h3>
-              <span class="pf-muted">View details &rarr;</span>
-            </div>
-            <p class="pf-slide__desc">{{ project.short_desc }}</p>
-            <ul class="pf-tags">
-              {% for tag in project.tags %}
-                <li>{{ tag }}</li>
-              {% endfor %}
-            </ul>
-          </div>
-        </a>
-      {% endfor %}
-
-      <div class="pf-controls">
-        <button type="button" class="pf-btn pf-btn--sm" data-prev aria-label="Previous project">&larr; Prev</button>
-
-        <div class="pf-dots" role="tablist" aria-label="Featured projects">
-          {% for project in pf.featured_projects %}
-            <button type="button"
-                    class="pf-dot-btn{% if forloop.first %} is-active{% endif %}"
-                    data-goto="{{ forloop.index0 }}"
-                    aria-label="Show {{ project.title }}">
-              {{ project.title }}
-            </button>
-          {% endfor %}
-        </div>
-
-        <button type="button" class="pf-btn pf-btn--sm" data-next aria-label="Next project">Next &rarr;</button>
+      <div class="pf-row-wrap pf-resumes">
+        {% for r in pf.hero.resumes %}
+          <a class="pf-btn pf-btn--sm" href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.label }}</a>
+        {% endfor %}
       </div>
-    </div>
-  </section>
 
-  <!-- 3. Other Engineering Projects -->
-  <section class="pf-section" id="engineering">
-    <h2>{{ pf.sections.engineering_title }}</h2>
-    {% if pf.sections.engineering_subtitle != "" %}
-      <p class="pf-muted">{{ pf.sections.engineering_subtitle }}</p>
-    {% endif %}
+      <div class="pf-row-wrap pf-links">
+        {% for link in pf.hero.links %}
+          <a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </section>
 
-    <div class="pf-stack">
-      {% for item in pf.engineering_projects %}
-        <article class="pf-item">
-          <div>
-            <div class="pf-row-wrap">
-              <h3>{{ item.title }}</h3>
-              <ul class="pf-tags">
-                {% for tag in item.tags %}
-                  <li>{{ tag }}</li>
-                {% endfor %}
-              </ul>
-            </div>
-            <p class="pf-muted">{{ item.summary }}</p>
-          </div>
+    <section class="pf-panel" id="experience">
+      <h2 class="pf-panel__title">{{ pf.sections.experience_title }}</h2>
+      {% if pf.sections.experience_subtitle != "" %}
+        <p class="pf-muted pf-panel__sub">{{ pf.sections.experience_subtitle }}</p>
+      {% endif %}
 
-          {% if item.url != "" and item.placeholder != true %}
-            <a class="pf-btn pf-btn--sm" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.link_label | default: "GitHub" }}</a>
-          {% else %}
-            <span class="pf-btn pf-btn--sm pf-btn--tbd">{{ item.link_label }}</span>
-          {% endif %}
-        </article>
-      {% endfor %}
-    </div>
-  </section>
-
-  <!-- 4. Experience & Skills -->
-  <section class="pf-section" id="experience">
-    <h2>{{ pf.sections.experience_title }}</h2>
-    {% if pf.sections.experience_subtitle != "" %}
-      <p class="pf-muted">{{ pf.sections.experience_subtitle }}</p>
-    {% endif %}
-
-    <div class="pf-split">
-      <div class="pf-stack">
+      <div class="pf-exp-list">
         {% for role in pf.experience %}
-          <article class="pf-box">
+          <article class="pf-exp">
             <div class="pf-card__head">
               <h3>{{ role.org }}</h3>
-              <span class="pf-muted">{{ role.dates }}</span>
+              <span class="pf-muted pf-xs">{{ role.dates }}</span>
             </div>
-            <p class="pf-muted">{{ role.role }}</p>
-            <p>{{ role.summary }}</p>
+            <p class="pf-muted pf-xs">{{ role.role }}</p>
+            <p class="pf-exp__sum">{{ role.summary }}</p>
           </article>
         {% endfor %}
       </div>
 
-      <div class="pf-box pf-stack">
+      <div class="pf-skills-list">
         {% for group in pf.skill_groups %}
-          <div>
-            <h3>{{ group.label }}</h3>
+          <div class="pf-skill-block">
+            <h3 class="pf-xs">{{ group.label }}</h3>
             <ul class="pf-tags">
               {% for skill in group.items %}
                 <li>{{ skill }}</li>
@@ -156,8 +65,102 @@ classes: wide
           </div>
         {% endfor %}
       </div>
-    </div>
-  </section>
+    </section>
+  </aside>
+
+  <!-- RIGHT COLUMN: Main Showcase + Other Engineering Projects -->
+  <div class="pf-right">
+    <section class="pf-section" id="featured">
+      <h2>{{ pf.sections.featured_title }}</h2>
+      {% if pf.sections.featured_subtitle != "" %}
+        <p class="pf-muted">{{ pf.sections.featured_subtitle }}</p>
+      {% endif %}
+
+      <div class="pf-showcase" data-showcase>
+        {% for project in pf.featured_projects %}
+          <a class="pf-slide{% if forloop.first %} is-active{% endif %}"
+             href="{{ project.page_url | relative_url }}"
+             data-slide="{{ forloop.index0 }}">
+            <div class="pf-media">
+              {% assign src = project.media.src | strip %}
+              {% if src != "" %}
+                {% if src contains ".mp4" or src contains ".webm" %}
+                  <video autoplay loop muted playsinline preload="metadata" aria-label="{{ project.media.alt }}">
+                    <source src="{{ src | relative_url }}">
+                  </video>
+                {% else %}
+                  <img src="{{ src | relative_url }}" alt="{{ project.media.alt }}" loading="lazy">
+                {% endif %}
+              {% else %}
+                <div class="pf-placeholder">{{ project.media.placeholder_text }}</div>
+              {% endif %}
+            </div>
+
+            <div class="pf-slide__caption">
+              <div class="pf-card__head">
+                <h3>{{ project.title }}</h3>
+                <span class="pf-muted">View details &rarr;</span>
+              </div>
+              <p class="pf-slide__desc">{{ project.short_desc }}</p>
+              <ul class="pf-tags">
+                {% for tag in project.tags %}
+                  <li>{{ tag }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </a>
+        {% endfor %}
+
+        <div class="pf-controls">
+          <button type="button" class="pf-btn pf-btn--sm" data-prev aria-label="Previous project">&larr; Prev</button>
+
+          <div class="pf-dots" role="tablist" aria-label="Featured projects">
+            {% for project in pf.featured_projects %}
+              <button type="button"
+                      class="pf-dot-btn{% if forloop.first %} is-active{% endif %}"
+                      data-goto="{{ forloop.index0 }}"
+                      aria-label="Show {{ project.title }}">
+                {{ project.title }}
+              </button>
+            {% endfor %}
+          </div>
+
+          <button type="button" class="pf-btn pf-btn--sm" data-next aria-label="Next project">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-section" id="engineering">
+      <h2>{{ pf.sections.engineering_title }}</h2>
+      {% if pf.sections.engineering_subtitle != "" %}
+        <p class="pf-muted">{{ pf.sections.engineering_subtitle }}</p>
+      {% endif %}
+
+      <div class="pf-stack">
+        {% for item in pf.engineering_projects %}
+          <article class="pf-item">
+            <div>
+              <div class="pf-row-wrap">
+                <h3>{{ item.title }}</h3>
+                <ul class="pf-tags">
+                  {% for tag in item.tags %}
+                    <li>{{ tag }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+              <p class="pf-muted">{{ item.summary }}</p>
+            </div>
+
+            {% if item.url != "" and item.placeholder != true %}
+              <a class="pf-btn pf-btn--sm" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.link_label | default: "GitHub" }}</a>
+            {% else %}
+              <span class="pf-btn pf-btn--sm pf-btn--tbd">{{ item.link_label }}</span>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
 
 </div>
 
