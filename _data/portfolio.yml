@@ -1,17 +1,11 @@
-# =============================================================================
-# Portfolio Data — search for "PLACEHOLDER" to find everything to replace.
-# =============================================================================
-
 hero:
   name: "Isaac Eckardt"
-  eyebrow: "[PLACEHOLDER: short status line, or leave blank to hide]"
+  eyebrow: ""
   tagline: "CS Senior at University of Missouri (May 2027) — Unity Gameplay Developer, Technical Artist, and Software Engineer. Open to relocation."
   about: "[PLACEHOLDER: 2-3 sentence About Me blurb — e.g. Unity gameplay/tools dev at Adroit Studios & Information Experience Lab (shipped The Things Left Behind on Steam) and coding instructor at Code Ninjas.]"
   resumes:
-    - label: "Game Dev / Tech Art Resume (PDF)"
-      url: "/assets/docs/resume-gamedev.pdf" # PLACEHOLDER: drop PDF in assets/docs/resume-gamedev.pdf
-    - label: "SWE Resume (PDF)"
-      url: "/assets/docs/resume-swe.pdf" # PLACEHOLDER: drop PDF in assets/docs/resume-swe.pdf
+    - label: "Resume (PDF)"
+      url: "/assets/docs/GameDevResume.pdf"
   links:
     - label: "GitHub"
       url: "https://github.com/izimonster"
@@ -109,30 +103,3 @@ engineering_projects:
   #   tags: ["Tag 1", "Tag 2"]
   #   url: "https://github.com/izimonster/..."
   #   link_label: "GitHub"
-
-# -----------------------------------------------------------------------------
-# Experience & Skills Snapshot
-# -----------------------------------------------------------------------------
-experience:
-  - role: "[PLACEHOLDER: Role title]"
-    org: "Information Experience Lab"
-    dates: "[PLACEHOLDER: Dates]"
-    summary: "[PLACEHOLDER: 1-2 line summary of work at Information Experience Lab]"
-
-  - role: "[PLACEHOLDER: Role title]"
-    org: "Adroit Studios Gaming Lab"
-    dates: "Dec 2023 – Present"
-    summary: "[PLACEHOLDER: 1-2 line summary of work at Adroit Studios Gaming Lab]"
-
-  - role: "[PLACEHOLDER: Role title]"
-    org: "Code Ninjas"
-    dates: "Oct 2021 – Present"
-    summary: "[PLACEHOLDER: 1-2 line summary of work at Code Ninjas]"
-
-skill_groups:
-  - label: "Languages"
-    items: ["C#", "C++", "Python", "SQL", "HLSL", "JavaScript", "Lua", "HTML/CSS", "Bash"]
-  - label: "Engine / Tech Art"
-    items: ["Unity (2D/3D, URP)", "Shader Graph", "ScriptableObjects", "NavMesh", "Blender", "Photoshop"]
-  - label: "Tools"
-    items: ["Git", "Perforce", "Flask", "MySQL", "Linux", "Google Apps Script"]

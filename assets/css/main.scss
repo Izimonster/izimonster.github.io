@@ -24,11 +24,11 @@ search: false
   margin: 0 auto;
   padding: 1rem 0 2.5rem;
   display: grid;
-  grid-template-columns: minmax(290px, 370px) minmax(0, 1fr);
-  gap: 1.75rem;
+  grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: start;
 
-  @media (max-width: 900px) {
+  @media (max-width: 720px) {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
@@ -41,7 +41,7 @@ search: false
   gap: 1rem;
   text-align: left;
 
-  @media (min-width: 901px) {
+  @media (min-width: 721px) {
     position: sticky;
     top: 1rem;
   }

@@ -1,6 +1,6 @@
 ---
 title: "Mizzou Rush"
-excerpt: "Unity 3D endless runner built at Adroit Studios Gaming Lab."
+excerpt: "A University themed 3D endless runner."
 classes: wide
 header:
   teaser: /assets/images/mizzourushteaser.png
@@ -15,25 +15,10 @@ gallery:
     image_path: /assets/images/mizzourush3.png
 ---
 
-**Tags:** `C#` · `Unity` · `ScriptableObjects` · `Google Apps Script`
+A subway-surfer-esque endless runner built for recruitment events for the University.
 
-<div class="pf-media">
-  <!-- PLACEHOLDER: swap with <video autoplay loop muted playsinline><source src="/assets/media/mizzou-rush.mp4"></video> or <img> -->
-  <div class="pf-placeholder">[PLACEHOLDER: 5-10s looping GIF/MP4 — assets/media/mizzou-rush.mp4]</div>
-</div>
+{% include gallery %}
 
-### Highlights
-- Unity 3D endless runner built at Adroit Studios Gaming Lab.
-- Architected modular ScriptableObjects for tilesets and region features with custom Unity Inspector tooling so non-programmers can configure procedural generation per area.
-- Built a JSON-backed scoreboard and settings pipeline connected to a Google Apps Script API for State Fair demos.
+This game was my first project at Adroit Studios, and I started building the project from scratch in Unity with the help of a few artists. Some highlights of the implementation include the easily expandable random generation system using ScriptableObjects, the external API that automatically e-mails the Adroit address saved high scores for winners (it was intended to track who would win prizes), and helping interns and other developers with onboarding the system that I built.
 
-### Screenshots
-{% include gallery caption="[PLACEHOLDER: gallery caption]" %}
-
-### Details
-[PLACEHOLDER: deeper notes on ScriptableObject architecture, custom Inspector tools, or State Fair leaderboard pipeline]
-
-### Links
-- [Play on Itch.io](https://adroitmu.itch.io/college-runner)
-- [PLACEHOLDER: GitHub / extra link](#)
-- [← Back to Portfolio](/)
+[Try it here!](https://adroitmu.itch.io/college-runner){: .btn .btn--primary}

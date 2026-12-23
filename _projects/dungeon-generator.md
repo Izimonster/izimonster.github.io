@@ -1,24 +1,22 @@
 ---
-title: "Dungeon Generator"
-excerpt: "Procedural interior generation with A*, Delaunay triangulation, and NavMesh AI."
+title: "SAVE DORIAN"
+excerpt: "An absurd 3D narrative game with a focus on random generation and enemy pathfinding."
 classes: wide
+header:
+  teaser: /assets/images/mizzourushteaser.png
+gallery:
+  - url: /assets/images/mizzourush5.png
+    image_path: /assets/images/mizzourush5.png
+  - url: /assets/images/mizzourush2.png
+    image_path: /assets/images/mizzourush2.png
+  - url: /assets/images/mizzourush4.png
+    image_path: /assets/images/mizzourush4.png
+  - url: /assets/images/mizzourush3.png
+    image_path: /assets/images/mizzourush3.png
 ---
 
-**Tags:** `C#` · `Unity` · `Algorithms`
+A game I built with a friend, mostly as a joke, but with some interesting implementations.
 
-<div class="pf-media">
-  <!-- PLACEHOLDER: swap with <video autoplay loop muted playsinline><source src="/assets/media/dungeon-generator.mp4"></video> or <img> -->
-  <div class="pf-placeholder">[PLACEHOLDER: 5-10s looping GIF/MP4 — assets/media/dungeon-generator.mp4]</div>
-</div>
+{% include gallery %}
 
-### Highlights
-- Implemented A* pathfinding and Delaunay triangulation to procedurally generate interconnected, traversable tile-based interiors.
-- Integrated Unity NavMesh for dynamic pursuit AI across generated rooms.
-- [PLACEHOLDER: optional 3rd bullet about architecture / tooling]
-
-### Details
-[PLACEHOLDER: algorithm walkthrough, room graph visualization, or performance notes]
-
-### Links
-- [PLACEHOLDER: GitHub Repository](#)
-- [← Back to Portfolio](/)
+It's not finished, so ignore this setup for now before I get screenshots.
