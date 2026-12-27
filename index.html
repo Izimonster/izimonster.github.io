@@ -1,210 +1,424 @@
----
-title: "Isaac Eckardt"
-layout: splash
-permalink: /
-classes: wide
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>isaac's website</title>
+  <meta name="description" content="do people actually read this??">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-{% assign pf = site.data.portfolio %}
+  <!-- top header -->
+  <header class="site-header">
+    <h1 class="site-title">isaac!</h1>
+    <p class="site-tagline">
+      CS Senior at University of Missouri (May 2027)
+      Unity Gameplay Developer, Technical Artist, and Software Engineer. Open to relocation!
+    </p>
 
-<div class="pf-layout">
+    <nav class="tabs" role="tablist" aria-label="Portfolio sections">
+      <button type="button" class="tab" data-tab="projects" role="tab" aria-selected="false">all projects</button>
+      <button type="button" class="tab is-active" data-tab="showcase" role="tab" aria-selected="true">showcase</button>
+      <button type="button" class="tab" data-tab="about" role="tab" aria-selected="false">about me</button>
+    </nav>
 
-  <!-- LEFT COLUMN: Info, About Me, Resumes, Links, Experience & Skills -->
-  <aside class="pf-left" id="about">
-    <section class="pf-panel">
-      {% if pf.hero.eyebrow != "" %}
-        <p class="pf-muted pf-eyebrow">{{ pf.hero.eyebrow }}</p>
-      {% endif %}
-      <h1 class="pf-name">{{ pf.hero.name }}</h1>
-      <p class="pf-tagline">{{ pf.hero.tagline }}</p>
-      {% if pf.hero.about != "" %}
-        <p class="pf-about">{{ pf.hero.about }}</p>
-      {% endif %}
+    <div class="quick-links">
+      <a href="https://github.com/izimonster" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://www.linkedin.com/in/isaac-eckardt-25a70290/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="mailto:isaacmatheweckardt@gmail.com">isaacmatheweckardt@gmail.com</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="assets/docs/GameDevResume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </header>
 
-      <div class="pf-row-wrap pf-resumes">
-        {% for r in pf.hero.resumes %}
-          <a class="pf-btn pf-btn--sm" href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.label }}</a>
-        {% endfor %}
-      </div>
+  <main class="container">
 
-      <div class="pf-row-wrap pf-links">
-        {% for link in pf.hero.links %}
-          <a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>
-        {% endfor %}
-      </div>
-    </section>
+    <!-- show case -->
+    <section class="tab-panel is-active" id="showcase" data-panel="showcase">
+      <div class="stage" data-showcase>
+        <button type="button" class="arrow arrow--prev" data-prev aria-label="Previous project">&lsaquo;</button>
 
-    <section class="pf-panel" id="experience">
-      <h2 class="pf-panel__title">{{ pf.sections.experience_title }}</h2>
-      {% if pf.sections.experience_subtitle != "" %}
-        <p class="pf-muted pf-panel__sub">{{ pf.sections.experience_subtitle }}</p>
-      {% endif %}
-
-      <div class="pf-exp-list">
-        {% for role in pf.experience %}
-          <article class="pf-exp">
-            <div class="pf-card__head">
-              <h3>{{ role.org }}</h3>
-              <span class="pf-muted pf-xs">{{ role.dates }}</span>
+        <div class="stage__frame">
+          <a class="slide is-active" href="projects/the-things-left-behind.html" data-slide="0">
+            <div class="media">
+              <video autoplay muted playsinline preload="auto">
+                <source src="assets/media/the-things-left-behind.mp4" type="video/mp4">
+              </video>
             </div>
-            <p class="pf-muted pf-xs">{{ role.role }}</p>
-            <p class="pf-exp__sum">{{ role.summary }}</p>
-          </article>
-        {% endfor %}
-      </div>
-
-      <div class="pf-skills-list">
-        {% for group in pf.skill_groups %}
-          <div class="pf-skill-block">
-            <h3 class="pf-xs">{{ group.label }}</h3>
-            <ul class="pf-tags">
-              {% for skill in group.items %}
-                <li>{{ skill }}</li>
-              {% endfor %}
-            </ul>
-          </div>
-        {% endfor %}
-      </div>
-    </section>
-  </aside>
-
-  <!-- RIGHT COLUMN: Main Showcase + Other Engineering Projects -->
-  <div class="pf-right">
-    <section class="pf-section" id="featured">
-      <h2>{{ pf.sections.featured_title }}</h2>
-      {% if pf.sections.featured_subtitle != "" %}
-        <p class="pf-muted">{{ pf.sections.featured_subtitle }}</p>
-      {% endif %}
-
-      <div class="pf-showcase" data-showcase>
-        {% for project in pf.featured_projects %}
-          <a class="pf-slide{% if forloop.first %} is-active{% endif %}"
-             href="{{ project.page_url | relative_url }}"
-             data-slide="{{ forloop.index0 }}">
-            <div class="pf-media">
-              {% assign src = project.media.src | strip %}
-              {% if src != "" %}
-                {% if src contains ".mp4" or src contains ".webm" %}
-                  <video autoplay loop muted playsinline preload="metadata" aria-label="{{ project.media.alt }}">
-                    <source src="{{ src | relative_url }}">
-                  </video>
-                {% else %}
-                  <img src="{{ src | relative_url }}" alt="{{ project.media.alt }}" loading="lazy">
-                {% endif %}
-              {% else %}
-                <div class="pf-placeholder">{{ project.media.placeholder_text }}</div>
-              {% endif %}
-            </div>
-
-            <div class="pf-slide__caption">
-              <div class="pf-card__head">
-                <h3>{{ project.title }}</h3>
-                <span class="pf-muted">View details &rarr;</span>
+            <div class="slide__info">
+              <div class="slide__head">
+                <h2>The Things Left Behind</h2>
+                <span class="muted xs">Click for details &rarr;</span>
               </div>
-              <p class="pf-slide__desc">{{ project.short_desc }}</p>
-              <ul class="pf-tags">
-                {% for tag in project.tags %}
-                  <li>{{ tag }}</li>
-                {% endfor %}
-              </ul>
+              <p class="slide__desc">
+                A short narrative game available on Steam!
+              </p>
             </div>
           </a>
-        {% endfor %}
 
-        <div class="pf-controls">
-          <button type="button" class="pf-btn pf-btn--sm" data-prev aria-label="Previous project">&larr; </button>
-
-          <div class="pf-dots" role="tablist" aria-label="Featured projects">
-            {% for project in pf.featured_projects %}
-              <button type="button"
-                      class="pf-dot-btn{% if forloop.first %} is-active{% endif %}"
-                      data-goto="{{ forloop.index0 }}"
-                      aria-label="Show {{ project.title }}">
-                {{ project.title }}
-              </button>
-            {% endfor %}
-          </div>
-
-          <button type="button" class="pf-btn pf-btn--sm" data-next aria-label="Next project"> &rarr;</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="pf-section" id="engineering">
-      <h2>{{ pf.sections.engineering_title }}</h2>
-      {% if pf.sections.engineering_subtitle != "" %}
-        <p class="pf-muted">{{ pf.sections.engineering_subtitle }}</p>
-      {% endif %}
-
-      <div class="pf-stack">
-        {% for item in pf.engineering_projects %}
-          <article class="pf-item">
-            <div>
-              <div class="pf-row-wrap">
-                <h3>{{ item.title }}</h3>
-                <ul class="pf-tags">
-                  {% for tag in item.tags %}
-                    <li>{{ tag }}</li>
-                  {% endfor %}
-                </ul>
-              </div>
-              <p class="pf-muted">{{ item.summary }}</p>
+          <a class="slide" href="projects/mizzourush.html" data-slide="1">
+            <div class="media">
+              <video muted playsinline preload="metadata">
+                <source src="assets/media/mizzou-rush.mp4" type="video/mp4">
+              </video>
             </div>
+            <div class="slide__info">
+              <div class="slide__head">
+                <h2>Mizzou Rush</h2>
+                <span class="muted xs">Click for details &rarr;</span>
+              </div>
+              <p class="slide__desc">
+                Unity 3D endless runner built at Adroit Studios for university recruitment.
+              </p>
+            </div>
+          </a>
 
-            {% if item.url != "" and item.placeholder != true %}
-              <a class="pf-btn pf-btn--sm" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.link_label | default: "GitHub" }}</a>
-            {% else %}
-              <span class="pf-btn pf-btn--sm pf-btn--tbd">{{ item.link_label }}</span>
-            {% endif %}
-          </article>
-        {% endfor %}
+          <a class="slide" href="projects/nyctomorphia.html" data-slide="2">
+            <div class="media">
+              <video muted playsinline preload="metadata">
+                <source src="assets/media/nyctomorphia.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="slide__info">
+              <div class="slide__head">
+                <h2>Nyctomorphia (WIP)</h2>
+                <span class="muted xs">Click for details &rarr;</span>
+              </div>
+              <p class="slide__desc">
+                WIP senior capstone stealth-puzzle game with a two tone shader driven visual style.
+              </p>
+            </div>
+          </a>
+        </div>
+
+        <button type="button" class="arrow arrow--next" data-next aria-label="Next project">&rsaquo;</button>
+      </div>
+
+      <div class="dots" role="tablist" aria-label="Choose featured project">
+        <button type="button" class="dot is-active" data-goto="0" aria-label="The Things Left Behind" title="The Things Left Behind"></button>
+        <button type="button" class="dot" data-goto="1" aria-label="Mizzou Rush" title="Mizzou Rush"></button>
+        <button type="button" class="dot" data-goto="2" aria-label="Nyctomorphia" title="Nyctomorphia"></button>
+      </div>
+
+      <p class="stage__hint">
+        <button type="button" class="link-btn" data-tab-jump="projects">or view all projects &amp; software engineering work &rarr;</button>
+      </p>
+    </section>
+
+  <!-- Tab 2-->
+    <section class="tab-panel" id="projects" data-panel="projects">
+      <div class="section-head">
+        <h2>a buncha projects ive done</h2>
+        <p class="muted">of varying quality</p>
+      </div>
+
+      <div class="grid">
+        <a class="card" href="projects/the-things-left-behind.html">
+          <div class="media">
+            <video autoplay loop muted playsinline preload="metadata">
+              <source src="assets/media/the-things-left-behind.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="card__body">
+            <h3>The Things Left Behind</h3>
+            <p class="muted">Shipped 2D narrative game made with a team at the Information Experience Lab in Unity.</p>
+          </div>
+        </a>
+
+        <a class="card" href="projects/mizzourush.html">
+          <div class="media">
+            <video autoplay loop muted playsinline preload="metadata">
+              <source src="assets/media/mizzou-rush.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="card__body">
+            <h3>Mizzou Rush</h3>
+            <p class="muted">Unity 3D endless runner at Adroit Studios built for university recruitment.</p>
+          </div>
+        </a>
+
+        <a class="card" href="projects/nyctomorphia.html">
+          <div class="media">
+            <video autoplay loop muted playsinline preload="metadata">
+              <source src="assets/media/nyctomorphia.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="card__body">
+            <h3>Nyctomorphia (WIP)</h3>
+            <p class="muted">Senior capstone 3D monochrome stealth-puzzle game powered by a custom Unity URP two-tone Shader Graph &amp; HLSL rendering pipeline.</p>
+          </div>
+        </a>
+
+        <!-- <a class="card" href="projects/save-dorian.html">
+          <div class="media">
+            <div class="placeholder">[PLACEHOLDER: assets/media/dungeon-generator.mp4]</div>
+          </div>
+          <div class="card__body">
+            <h3>SAVE DORIAN</h3>
+            <p class="muted">A silly game about finding Dorian, with some fancy A* dungeon generation and enemy pathfinding.</p>
+          </div>
+        </a> -->
+
+        <!-- <a class="card" href="projects/ezra-arcade.html">
+          <div class="media">
+            <div class="placeholder">[PLACEHOLDER: assets/media/dungeon-generator.mp4]</div>
+          </div>
+          <div class="card__body">
+            <h3>Ezra Arcade</h3>
+            <p class="muted">A various bunch of games smashed up into an arcade builder.</p>
+          </div>
+        </a> -->
+
+        <!-- <a class="card" href="projects/meat-vs-machine.html">
+          <div class="media">
+            <div class="placeholder">[PLACEHOLDER: assets/media/dungeon-generator.mp4]</div>
+          </div>
+          <div class="card__body">
+            <h3>Meat vs. Machine</h3>
+            <p class="muted">A game made for the 2024 Adroit Game Jam.</p>
+          </div>
+        </a> -->
+
+        <!-- <a class="card" href="projects/in-control.html">
+          <div class="media">
+            <div class="placeholder">[PLACEHOLDER: assets/media/dungeon-generator.mp4]</div>
+          </div>
+          <div class="card__body">
+            <h3>In Control</h3>
+            <p class="muted">A game made for the 2025 Adroit Game Jam.</p>
+          </div>
+        </a> -->
+
+        <!-- <a class="card" href="projects/lethe.html">
+          <div class="media">
+            <div class="placeholder">[PLACEHOLDER: assets/media/dungeon-generator.mp4]</div>
+          </div>
+          <div class="card__body">
+            <h3>Lethe (WIP)</h3>
+            <p class="muted">A movement dream exploration game about finding meaning in a meaningless world.</p>
+          </div>
+        </a> -->
+        
+
+        <!-- <a class="card" href="projects/basketbug.html">
+          <div class="media">
+            <div class="placeholder">[PLACEHOLDER: assets/media/dungeon-generator.mp4]</div>
+          </div>
+          <div class="card__body">
+            <h3>Basketbug</h3>
+            <p class="muted">A physics prototype game made for a game development class.</p>
+          </div>
+        </a> -->
+      </div>
+
+      <!-- <div class="section-head section-head--spaced">
+        <h2>Less Visually Interesting But Perhaps More Technical Things</h2>
+        <p class="muted">yep im still a CS major so here's the less flashy stuff</p>
+      </div>
+
+      <div class="stack">
+        <article class="eng-item">
+          <div>
+            <div class="row-wrap">
+              <h3>Hospital Scheduling API &amp; Database</h3>
+            </div>
+            <p class="muted">3NF relational schema with primary/foreign key constraints and indexing, plus a Flask CRUD API preventing double-booking.</p>
+          </div>
+          <span class="btn btn--sm btn--tbd">[PLACEHOLDER: GitHub link]</span>
+        </article> -->
+
+        <!-- COPY THIS BLOCK TO ADD 1-2 MORE ENGINEERING PROJECTS:
+        <article class="eng-item">
+          <div>
+            <div class="row-wrap">
+              <h3>[PLACEHOLDER: Project Name]</h3>
+              <ul class="tags"><li>Tag 1</li><li>Tag 2</li></ul>
+            </div>
+            <p class="muted">[PLACEHOLDER: 1-2 line description]</p>
+          </div>
+          <a class="btn btn--sm" href="https://github.com/izimonster/..." target="_blank" rel="noopener">GitHub</a>
+        </article>
+        -->
+      <!-- </div> -->
+    </section>
+
+    <!-- about me -->
+    <section class="tab-panel" id="about" data-panel="about">
+      <div class="about-box">
+        <h2>About Me (isaac)</h2>
+        <p>hello! i am isaac. i hope you could tell.<br><br>i'm a cs senior at mizzou graduating may 2027 making a lot of games in unity.
+         i've been doing a lot of university labs for the last few years (including a shipped game on Steam!), teaching programming stuff to children,
+         and trying (failing) to stick to one personal project at a time.<br>personally, i have always loved video games as a narrative medium, which is part of why i went and got a creative writing minor...
+        <br><br> currently i am working on a few projects, including my senior capstone (a game!), but looking for full-time game dev, tech art, or software engineering work starting summer 2027. i am open to moving pretty much anywhere! within my capability!</p>
+        <br><br>but isaac, i hear you saying, what games inspire you? why i'm so glad you asked, hypothetical person on my website.<br>
+        SOMA is definitely my most foundational game. i definitely played this one too young, but its philosophical ideas exploring the nature of humanity really stuck with me.
+        <br>undertale was another big childhood staple, with memorable characters and charming writing. there was a certain sense of community around that game.
+        <br>i also recently played disco elysium and was blown away by its world, its writing dipping between making me laugh at loud and being terribly poignant, and of course the incredible voice acting.
+        <br>more recently, i cannot stop playing slay the spire 2. am i nima was a recent sleeper hit in my opinion. i also have an embarrassing number of hours in league of legends (it's a good game!).
       </div>
     </section>
-  </div>
 
-</div>
+  </main>
 
-<script>
-  (function () {
-    var CYCLE_MS = 7000; // Change cycle speed here (milliseconds)
-    var root = document.querySelector("[data-showcase]");
-    if (!root) return;
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll("[data-tab]");
+      var panels = document.querySelectorAll("[data-panel]");
 
-    var slides = root.querySelectorAll("[data-slide]");
-    var dots = root.querySelectorAll("[data-goto]");
-    var index = 0;
-    var timer = null;
+      function setTab(name) {
+        var valid = ["showcase", "projects", "about"].indexOf(name) !== -1 ? name : "showcase";
+        tabs.forEach(function (btn) {
+          var active = btn.getAttribute("data-tab") === valid;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.getAttribute("data-panel") === valid);
+        });
+        if (history.replaceState) {
+          history.replaceState(null, "", "#" + valid);
+        }
+        try { sessionStorage.setItem("portfolioTab", valid); } catch (e) {}
+        window.name = "tab:" + valid;
+        if (typeof onTabChange === "function") onTabChange(valid);
+      }
 
-    function show(next) {
-      index = (next + slides.length) % slides.length;
-      slides.forEach(function (el, i) { el.classList.toggle("is-active", i === index); });
-      dots.forEach(function (el, i) { el.classList.toggle("is-active", i === index); });
-    }
+      var onTabChange = null;
 
-    function stop() {
-      if (timer) { clearInterval(timer); timer = null; }
-    }
-
-    function start() {
-      stop();
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      timer = setInterval(function () { show(index + 1); }, CYCLE_MS);
-    }
-
-    root.querySelector("[data-prev]").addEventListener("click", function () { show(index - 1); start(); });
-    root.querySelector("[data-next]").addEventListener("click", function () { show(index + 1); start(); });
-    dots.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        show(parseInt(btn.getAttribute("data-goto"), 10));
-        start();
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () { setTab(btn.getAttribute("data-tab")); });
       });
-    });
 
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-    root.addEventListener("focusin", stop);
-    root.addEventListener("focusout", start);
+      document.querySelectorAll("[data-tab-jump]").forEach(function (btn) {
+        btn.addEventListener("click", function () { setTab(btn.getAttribute("data-tab-jump")); });
+      });
 
-    start();
-  })();
-</script>
+      var saved = "";
+      try { saved = sessionStorage.getItem("portfolioTab") || ""; } catch (e) {}
+      if (!saved && /^tab:(showcase|projects|about)$/.test(window.name)) {
+        saved = window.name.slice(4);
+      }
+      var initial = (window.location.hash || "").replace("#", "") || saved;
+      if (initial) setTab(initial);
+
+      // --- Auto-cycling showcase carousel (waits for <video> ended OR per-slide data-duration) ---
+      var DEFAULT_MS = 7000;
+      var root = document.querySelector("[data-showcase]");
+      if (!root) return;
+
+      var slides = root.querySelectorAll("[data-slide]");
+      var dots = document.querySelectorAll("[data-goto]");
+      var index = 0;
+      var timer = null;
+      var paused = false;
+
+      function stop() {
+        if (timer) { clearTimeout(timer); timer = null; }
+      }
+
+      function scheduleNext() {
+        stop();
+        var activeSlide = slides[index];
+        var vid = activeSlide.querySelector("video");
+        var showcaseVisible = document.getElementById("showcase").classList.contains("is-active");
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!showcaseVisible) {
+          if (vid) { vid.onended = null; vid.pause(); }
+          return;
+        }
+
+        if (paused || reducedMotion) {
+          if (vid) {
+            vid.onended = null;
+            vid.loop = true;
+          }
+          return;
+        }
+
+        if (vid) {
+          vid.loop = false;
+          vid.onended = function () {
+            if (!paused) show(index + 1);
+          };
+          if (vid.ended) {
+            show(index + 1);
+          } else {
+            vid.play().catch(function () {});
+          }
+          return;
+        }
+
+        var ms = parseInt(activeSlide.getAttribute("data-duration"), 10) || DEFAULT_MS;
+        timer = setTimeout(function () { show(index + 1); }, ms);
+      }
+
+      function show(next) {
+        stop();
+        index = (next + slides.length) % slides.length;
+        slides.forEach(function (el, i) {
+          var isActive = i === index;
+          el.classList.toggle("is-active", isActive);
+
+          var vid = el.querySelector("video");
+          if (vid) {
+            vid.onended = null;
+            if (isActive) {
+              vid.currentTime = 0;
+              vid.play().catch(function () {});
+            } else {
+              vid.pause();
+            }
+          }
+
+          // Restart GIF from frame 1 when its slide becomes active
+          var img = el.querySelector("img");
+          if (isActive && img && /\.gif(\?|$)/i.test(img.getAttribute("src") || "")) {
+            var base = img.getAttribute("data-base-src") || img.getAttribute("src").split("?")[0];
+            img.setAttribute("data-base-src", base);
+            img.setAttribute("src", base + "?t=" + Date.now());
+          }
+        });
+        dots.forEach(function (el, i) { el.classList.toggle("is-active", i === index); });
+        scheduleNext();
+      }
+
+      onTabChange = function (tab) {
+        if (tab === "showcase") {
+          scheduleNext();
+        } else {
+          stop();
+          slides.forEach(function (el) {
+            var vid = el.querySelector("video");
+            if (vid) { vid.onended = null; vid.pause(); }
+          });
+        }
+      };
+
+      root.querySelector("[data-prev]").addEventListener("click", function () { show(index - 1); });
+      root.querySelector("[data-next]").addEventListener("click", function () { show(index + 1); });
+      dots.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          show(parseInt(btn.getAttribute("data-goto"), 10));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!document.getElementById("showcase").classList.contains("is-active")) return;
+        if (e.key === "ArrowLeft") show(index - 1);
+        if (e.key === "ArrowRight") show(index + 1);
+      });
+
+      root.addEventListener("mouseenter", function () { paused = true; scheduleNext(); });
+      root.addEventListener("mouseleave", function () { paused = false; scheduleNext(); });
+      root.addEventListener("focusin", function () { paused = true; scheduleNext(); });
+      root.addEventListener("focusout", function () { paused = false; scheduleNext(); });
+
+      scheduleNext();
+    })();
+  </script>
+</body>
+</html>
