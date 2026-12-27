@@ -44,7 +44,7 @@ a:hover {
 
 .site-title {
   margin: 0 0 0.35rem;
-  font-size: 8rem;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
   letter-spacing: 0.0em;
   line-height: 1;
 }
